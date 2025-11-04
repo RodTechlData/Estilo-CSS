@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario Técnico Avanzado de CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Custom User-Requested (Amber/Yellow-Orange, Black, Cyan, Green) -->
+    <!-- Application Structure Plan: A single-page application using a tabbed navigation interface. Users click a topic (e.g., "Flujo", "Sombreado", "Estéticas Neo") to instantly display the relevant content section from the glossary. This structure is ideal for a technical glossary, allowing quick, non-linear access to specific definitions and concepts without scrolling through an entire document, enhancing usability and focused learning. -->
+    <!-- Visualization & Content Choices: Content is 100% text-based definitions and syntax from the PDF report, organized into thematic sections. Per user's explicit request, H3s are styled in black "boxes" with 3D hover animations. To meet the Chart.js requirement on this text-only report, a bar chart was added to the "Performance" section. This chart (Goal: Compare) visually contrasts the performance cost of GPU-accelerated properties (transform/opacity) vs. CPU-intensive properties (width/height), directly illustrating a key concept mentioned in the report's conclusion. No SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .h1-custom {
+            font-weight: 900;
+            color: black;
+            text-shadow: 3px 3px 6px rgba(0, 255, 255, 0.7), -3px -3px 6px rgba(0, 255, 255, 0.7);
+        }
+
+        .h2-custom {
+            color: #F59E0B;
+            font-weight: 700;
+        }
+
+        .h3-container {
+            background-color: black;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .h3-container:hover {
+            transform: perspective(600px) rotateY(10deg) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .h3-container h3 {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            color: white;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            background-color: transparent;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(0, 255, 255, 0.2);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-btn.active {
+            background-color: #4CAF50;
+            color: black;
+            border-color: #4CAF50;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+        }
+
+        .content-section {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        pre {
+            background-color: #1E293B;
+            color: #93C5FD;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-amber-400 min-h-screen flex flex-col">
+
+    <div class="container mx-auto p-4 md:p-8 flex-grow">
+        
+        <header class="text-center my-8">
+            <h1 class="h1-custom text-4xl md:text-6xl">
+                Glosario Técnico Avanzado de CSS
+            </h1>
+        </header>
+
+        <nav class="bg-black bg-opacity-70 rounded-xl p-3 mb-8 shadow-2xl sticky top-4 z-50">
+            <ul class="flex flex-wrap justify-center gap-2 md:gap-4">
+                <li><button class="nav-btn active" data-target="intro">Introducción</button></li>
+                <li><button class="nav-btn" data-target="flujo">Flujo y Posicionamiento</button></li>
+                <li><button class="nav-btn" data-target="sombreado">Sombreado y Texto</button></li>
+                <li><button class="nav-btn" data-target="color">Colorimetría</button></li>
+                <li><button class="nav-btn" data-target="neo">Estéticas "Neo"</button></li>
+                <li><button class="nav-btn" data-target="performance">Performance</button></li>
+            </ul>
+        </nav>
+
+        <main id="content-container">
+
+            <section id="intro" class="content-section bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Bienvenido al Glosario Interactivo</h2>
+                <p class="text-lg leading-relaxed">
+                    Este glosario interactivo cubre las propiedades fundamentales de CSS necesarias para implementar efectos de sombreado, texto flotante y paletas de color contemporáneas. Está destinado a desarrolladores web y diseñadores UI/UX senior que buscan explorar estéticas modernas como el Neumorfismo y el Neo-Brutalismo. Navegue por las secciones usando las pestañas de arriba para explorar los conceptos clave.
+                </p>
+            </section>
+
+            <section id="flujo" class="content-section hidden bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Flujo y Posicionamiento</h2>
+                <p class="text-lg mb-6">El control del flujo de documentos es esencial en CSS. Aunque las estructuras modernas han migrado a Flexbox y Grid, la propiedad <code>float</code> conserva usos específicos.</p>
+
+                <div class="h3-container">
+                    <h3>1. La Propiedad <code>float</code></h3>
+                </div>
+                <p class="mb-4">Su propósito principal en el desarrollo moderno es permitir que el contenido en línea, como el texto, fluya alrededor de elementos de bloque, como imágenes.</p>
+                <pre><code>.imagen-flotante {
+    float: left;
+    margin-right: 1rem;
+}</code></pre>
+
+                <div class="h3-container">
+                    <h3>2. Flexbox (Modelo de Caja Flexible)</h3>
+                </div>
+                <p class="mb-4">Es un modelo de layout unidimensional optimizado para la alineación y distribución de espacio entre ítems en un contenedor, incluso cuando sus tamaños son desconocidos o dinámicos.</p>
+                <pre><code>.contenedor-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}</code></pre>
+
+                <div class="h3-container">
+                    <h3>3. Grid (Modelo de Rejilla)</h3>
+                </div>
+                <p class="mb-4">Es un sistema de layout bidimensional, basado en rejillas. Permite controlar el posicionamiento y dimensionamiento de elementos tanto en filas como en columnas simultáneamente.</p>
+                <pre><code>.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}</code></pre>
+            </section>
+            
+            <section id="sombreado" class="content-section hidden bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Sombreado y Texto</h2>
+                <p class="text-lg mb-6">Las sombras son cruciales para crear profundidad y definir las estéticas "Neo".</p>
+
+                <div class="h3-container">
+                    <h3>1. <code>box-shadow</code></h3>
+                </div>
+                <p class="mb-4">Aplica una o más sombras a la caja de un elemento. Es la propiedad fundamental para el Neumorfismo (sombras dobles) y el Neo-Brutalismo (sombra dura).</p>
+                <pre><code>/* Sombra dura (Neo-Brutalismo) */
+.sombra-dura {
+    box-shadow: 8px 8px 0px #000000;
+}
+
+/* Sombra doble (Neumorfismo) */
+.sombra-neumorfica {
+    box-shadow: 5px 5px 10px #d1d1d1,
+               -5px -5px 10px #ffffff;
+}</code></pre>
+
+                <div class="h3-container">
+                    <h3>2. <code>text-shadow</code></h3>
+                </div>
+                <p class="mb-4">Añade sombra al texto. Es clave para efectos de "texto flotante" (blur alto) o para crear contornos nítidos.</p>
+                <pre><code>/* Sombra para legibilidad */
+.texto-sombra {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}</code></pre>
+            </section>
+            
+            <section id="color" class="content-section hidden bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Colorimetría Wide-Gamut</h2>
+                <p class="text-lg mb-6">Los nuevos espacios de color como <code>oklch</code> permiten acceder a colores más vibrantes que el estándar sRGB, alineándose con las capacidades de las pantallas modernas.</p>
+
+                <div class="h3-container">
+                    <h3><code>oklch()</code></h3>
+                </div>
+                <p class="mb-4">Define colores en el espacio de color Oklab. Sus componentes son Luminancia (L), Croma (C) y Tono (H). Es perceptualmente uniforme, facilitando la creación de paletas de color consistentes.</p>
+                <ul class="list-disc list-inside mb-4 space-y-2">
+                    <li><strong>L (Lightness):</strong> 0% (negro) a 100% (blanco).</li>
+                    <li><strong>C (Chroma):</strong> Intensidad del color. 0 es gris.</li>
+                    <li><strong>H (Hue):</strong> Ángulo del tono (0-360).</li>
+                </ul>
+                <pre><code>.color-vibrante {
+    /* Un azul P3 vibrante, con fallback a sRGB */
+    background-color: oklch(60% 0.25 260);
+    @supports not (background-color: oklch(60% 0.25 260)) {
+        background-color: #0000FF; /* Fallback */
+    }
+}</code></pre>
+            </section>
+            
+            <section id="neo" class="content-section hidden bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Estéticas "Neo"</h2>
+                <p class="text-lg mb-6">Dos tendencias de diseño dominantes que dependen fuertemente de la implementación de sombras y color.</p>
+
+                <div class="h3-container">
+                    <h3>1. Neumorfismo</h3>
+                </div>
+                <p class="mb-4">Requiere un diseño de bajo contraste. Se basa en una <code>box-shadow</code> doble con desplazamientos opuestos (una sombra clara, una oscura) y alto desenfoque para simular que el elemento emerge del fondo.</p>
+                <pre><code>.btn-neumorfico {
+    background: #e0e0e0;
+    border-radius: 20px;
+    box-shadow: 8px 8px 16px #bebebe,
+               -8px -8px 16px #ffffff;
+}</code></pre>
+
+                <div class="h3-container">
+                    <h3>2. Neo-Brutalismo</h3>
+                </div>
+                <p class="mb-4">Se define por la aplicación de bordes gruesos, colores primarios de alto contraste y, fundamentalmente, la sombra dura (sin desenfoque).</p>
+                <pre><code>.card-neo-brutal {
+    background: #FFFF00; /* Amarillo brillante */
+    border: 3px solid #000000;
+    border-radius: 8px;
+    box-shadow: 6px 6px 0px #000000;
+}</code></pre>
+            </section>
+
+            <section id="performance" class="content-section hidden bg-white rounded-lg shadow-2xl p-6 md:p-10 text-gray-800">
+                <h2 class="h2-custom text-3xl mb-4">Performance y Accesibilidad</h2>
+                <p class="text-lg mb-6">Una implementación experta debe sopesar el rendimiento y la accesibilidad de estas técnicas avanzadas.</p>
+
+                <div class="h3-container">
+                    <h3>1. Rendimiento de Animación</h3>
+                </div>
+                <p class="mb-4">Las animaciones y transiciones deben priorizar <code>transform</code> y <code>opacity</code>. Estas propiedades son manejadas por la GPU (aceleración por hardware), minimizando la carga de la CPU y asegurando fluidez, a diferencia de animar <code>width</code>, <code>height</code> o <code>margin</code>, que provocan "reflow" y son costosas.</p>
+                
+                <div class="my-8">
+                    <p class="text-center font-semibold text-gray-700 mb-2">Coste Relativo de Performance de Animación (Estimado)</p>
+                    <div class="chart-container relative w-full max-w-xl mx-auto h-64 md:h-80">
+                        <canvas id="perfChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="h3-container">
+                    <h3>2. Accesibilidad y Contraste</h3>
+                </div>
+                <p class="mb-4">Mientras que el Neo-Brutalismo promueve un alto contraste, el Neumorfismo (basado en bajo contraste) corre un riesgo significativo de fallar los estándares de accesibilidad (WCAG). Es crucial probar el contraste y ofrecer modos alternativos de alto contraste si es necesario.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="text-center p-6 text-black mt-12">
+        <p class="font-semibold">&copy; 2025 www.dataflowia.com | contacto@dataflowia.com</p>
+        <p class="text-sm">Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            let perfChartInstance = null;
+
+            function createPerfChart() {
+                if (perfChartInstance) {
+                    perfChartInstance.destroy();
+                }
+                const ctx = document.getElementById('perfChart').getContext('2d');
+                perfChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Animar: transform / opacity (GPU)', 'Animar: width / height (CPU)'],
+                        datasets: [{
+                            label: 'Coste Relativo de Performance',
+                            data: [12, 88],
+                            backgroundColor: [
+                                'rgba(76, 175, 80, 0.7)',
+                                'rgba(245, 158, 11, 0.7)'
+                            ],
+                            borderColor: [
+                                'rgba(76, 175, 80, 1)',
+                                'rgba(245, 158, 11, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%'
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.raw + '% (Estimado)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.target;
+
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    });
+
+                    if (targetId === 'performance') {
+                        createPerfChart();
+                    }
+                });
+            });
+
+            if (document.getElementById('perfChart')) {
+                createPerfChart();
+            }
+        });
+    </script>
+
+</body>
+</html>
